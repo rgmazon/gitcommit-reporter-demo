@@ -37,7 +37,7 @@ Row 1 of the sheet must contain these headers. Zapier fills one row per commit.
 
 1. Open the spreadsheet and choose **Extensions → Apps Script**.
 2. Replace the contents of `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs).
-3. If your tab is not called `Sheet1`, change `SHEET_NAME` at the top of the script.
+3. The script reads the tab named **`Commit Logs`**, so your sheet must have a tab with exactly that name. If the tab is missing or renamed, the dashboard shows the error `Sheet tab "Commit Logs" not found.` To use a different name, change `SHEET_NAME` at the top of the script.
 4. Click **Deploy → New deployment**, pick the type **Web app**, and set:
    - **Execute as:** Me
    - **Who has access:** Anyone

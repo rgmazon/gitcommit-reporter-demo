@@ -31,5 +31,6 @@ test('handles invalid values, blank rows and bare arrays', () => {
 
 test('empty sheet returns no records; wrong shape throws', () => {
   assert.deepEqual(parseRecords({ records: [] }), []);
-  assert.throws(() => parseRecords({ error: 'nope' }));
+  assert.throws(() => parseRecords({ error: 'Sheet tab "Commit Logs" not found.' }), /Commit Logs/);
+  assert.throws(() => parseRecords({ rows: [] }), /Unexpected response format/);
 });

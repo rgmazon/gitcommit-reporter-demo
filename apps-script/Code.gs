@@ -5,13 +5,14 @@
  * It only handles GET and only reads values; there is no doPost, so the web app cannot change the sheet.
  */
 
-// Name of the tab Zapier writes to. If it doesn't exist, the first tab is used.
-const SHEET_NAME = 'Sheet1';
+// Name of the tab Zapier writes to. Must match the tab name exactly.
+const SHEET_NAME = 'Commit Logs';
 
 function doGet() {
   try {
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = spreadsheet.getSheetByName(SHEET_NAME) || spreadsheet.getSheets()[0];
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    if (!sheet) return json({ error: `Sheet tab "${SHEET_NAME}" not found.` });
     const [headers = [], ...rows] = sheet.getDataRange().getValues();
 
     const records = rows

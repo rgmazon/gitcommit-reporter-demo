@@ -27,7 +27,9 @@ const toSafeUrl = (v: unknown): string => (/^https?:\/\//i.test(text(v)) ? text(
 
 /** Turns the Apps Script response ({ records: [...] } or a bare array) into CommitReports. */
 export function parseRecords(json: unknown): CommitReport[] {
-  const rows = Array.isArray(json) ? json : (json as { records?: unknown })?.records;
+  const body = json as { records?: unknown; error?: unknown } | null;
+  if (typeof body?.error === 'string') throw new Error(body.error);
+  const rows = Array.isArray(json) ? json : body?.records;
   if (!Array.isArray(rows)) throw new Error('Unexpected response format: expected a list of records.');
 
   return rows.flatMap((row, i): CommitReport[] => {
