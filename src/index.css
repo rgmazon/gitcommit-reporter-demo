@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens taken from anthropic.com's published CSS.
+ * Fonts: their Anthropic Sans/Serif are licensed and not redistributable, so free stand-ins are used:
+ * Inter (sans), Source Serif 4 (serif), JetBrains Mono (mono, which they also use). Loaded in index.html.
+ */
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Source Serif 4", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SF Mono", menlo, monaco, monospace;
+
+  --color-ivory: #faf9f5;
+  --color-ivory-medium: #f0eee6;
+  --color-ivory-dark: #e8e6dc;
+  --color-ink: #141413;
+  --color-ink-secondary: #3d3d3a;
+  --color-ink-tertiary: #5e5d59;
+  --color-ink-muted: #87867f;
+  --color-line: #e8e6dc;
+  --color-line-strong: #d1cfc5;
+  --color-clay: #d97757;
+  --color-clay-interactive: #c6613f;
+  --color-oat: #e3dacc;
+  --color-cactus: #bcd1ca;
+  --color-heather: #cbcadb;
+  --color-coral: #ebcece;
+  --color-olive: #788c5d;
+  --color-error: #bf4d43;
+  --color-focus: #2c84db;
+
+  --ease-out-cc: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-rise: rise 0.45s var(--ease-rise);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Flat white surface with a hairline border, as on anthropic.com cards. */
+@utility card {
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 6%, transparent);
+}
