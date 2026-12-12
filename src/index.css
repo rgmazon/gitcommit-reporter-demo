@@ -27,6 +27,10 @@
   --color-coral: #ebcece;
   --color-olive: #788c5d;
   --color-error: #bf4d43;
+  --color-surface: #ffffff;
+  --color-on-clay: #a14a2c;
+  --color-on-olive: #3f5233;
+  --color-on-coral: #9e3a31;
   --color-focus: #2c84db;
 
   --ease-out-cc: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -41,6 +45,28 @@
   @keyframes rise {
     from { opacity: 0; transform: translateY(12px); }
   }
+}
+
+/* Dark theme: overrides the tokens above when <html class="dark">. Unlayered so it beats @theme. */
+.dark {
+  color-scheme: dark;
+  --color-ivory: #1c1b1a;
+  --color-ivory-medium: #242321;
+  --color-ivory-dark: #30302d;
+  --color-ink: #faf9f5;
+  --color-ink-secondary: #d6d4cb;
+  --color-ink-tertiary: #b0aea5;
+  --color-line: #383733;
+  --color-line-strong: #4a4944;
+  --color-clay-interactive: #e0825f;
+  --color-oat: #4a4337;
+  --color-cactus: #3b4a44;
+  --color-heather: #45445a;
+  --color-coral: #5a3a39;
+  --color-surface: #262523;
+  --color-on-clay: #f0a58a;
+  --color-on-olive: #b5c99a;
+  --color-on-coral: #f0a9a0;
 }
 
 @layer base {
@@ -58,7 +84,7 @@
 
 /* Flat white surface with a hairline border, as on anthropic.com cards. */
 @utility card {
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 16px;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 6%, transparent);

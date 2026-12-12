@@ -1,4 +1,5 @@
 import { FileText, FolderGit2, GitCommitHorizontal, LayoutDashboard, Settings, X, type LucideIcon } from 'lucide-react';
+import ThemeToggle from './ThemeToggle.tsx';
 
 export type Page = 'overview' | 'reports' | 'repositories' | 'settings';
 
@@ -8,7 +9,6 @@ const NAV: { id: Page; label: string; icon: LucideIcon }[] = [
   { id: 'repositories', label: 'Repository Activity', icon: FolderGit2 },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
-
 interface Props {
   page: Page;
   open: boolean;
@@ -19,7 +19,7 @@ interface Props {
 export default function Sidebar({ page, open, onNavigate, onClose }: Props) {
   return (
     <>
-      {open && <div className="fixed inset-0 z-30 animate-fade-in bg-ink/30 lg:hidden" onClick={onClose} aria-hidden />}
+      {open && <div className="fixed inset-0 z-30 animate-fade-in bg-black/30 lg:hidden" onClick={onClose} aria-hidden />}
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-ivory-medium transition-[transform,visibility] duration-300 ease-out-cc lg:visible lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 ${
           open ? 'translate-x-0' : 'invisible -translate-x-full'
@@ -50,6 +50,9 @@ export default function Sidebar({ page, open, onNavigate, onClose }: Props) {
             </button>
           ))}
         </nav>
+        <div className="border-t border-line px-3 py-3">
+          <ThemeToggle />
+        </div>
       </aside>
     </>
   );

@@ -87,7 +87,7 @@ export default function App() {
           <Header {...PAGES[page]} lastUpdated={lastUpdated} loading={loading} onRefresh={load} />
 
           {error && (
-            <div role="alert" className="flex gap-3 rounded-lg border border-coral bg-coral/40 p-3 text-sm text-[#9e3a31]">
+            <div role="alert" className="flex gap-3 rounded-lg border border-coral bg-coral/40 p-3 text-sm text-on-coral">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
               <p>
                 Could not load the spreadsheet: {error}{' '}

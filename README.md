@@ -63,6 +63,10 @@ VITE_GOOGLE_SHEETS_API_URL=https://script.google.com/macros/s/XXXXXXXX/exec
 
 Restart `npm run dev`. Vite reads `.env` only at startup.
 
+## Dark mode
+
+Use the toggle at the bottom of the sidebar. The choice is saved in the browser; on a first visit the app follows the system setting. Dark colours are the `.dark` token overrides in `src/index.css`.
+
 ## Behaviour
 
 - Data refreshes automatically every 60 seconds. The **Refresh** button reloads it on demand.
