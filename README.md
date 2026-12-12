@@ -63,6 +63,16 @@ VITE_GOOGLE_SHEETS_API_URL=https://script.google.com/macros/s/XXXXXXXX/exec
 
 Restart `npm run dev`. Vite reads `.env` only at startup.
 
+## Analytics (optional)
+
+The **Analytics** page embeds a [Plausible](https://plausible.io) dashboard: visits, devices, browsers and countries. Plausible is cookieless, so no consent banner is needed. It is a paid service (or self-host the free Community Edition).
+
+1. Add your deployed site to Plausible.
+2. In **Site settings → Visibility**, create a shared link with the password left blank.
+3. Set `VITE_PLAUSIBLE_DOMAIN` (your site's domain) and `VITE_PLAUSIBLE_SHARE_URL` (the shared link) in `.env`, then restart or rebuild.
+
+Visits from `localhost` are not recorded. Anyone who can open the dashboard sees these stats, and anyone with the shared link can too.
+
 ## Behaviour
 
 - Data refreshes automatically every 60 seconds. The **Refresh** button reloads it on demand.

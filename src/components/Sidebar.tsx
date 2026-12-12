@@ -1,11 +1,12 @@
-import { FileText, FolderGit2, GitCommitHorizontal, LayoutDashboard, Settings, X, type LucideIcon } from 'lucide-react';
+import { BarChart3, FileText, FolderGit2, GitCommitHorizontal, LayoutDashboard, Settings, X, type LucideIcon } from 'lucide-react';
 
-export type Page = 'overview' | 'reports' | 'repositories' | 'settings';
+export type Page = 'overview' | 'reports' | 'repositories' | 'analytics' | 'settings';
 
 const NAV: { id: Page; label: string; icon: LucideIcon }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'reports', label: 'Commit Reports', icon: FileText },
   { id: 'repositories', label: 'Repository Activity', icon: FolderGit2 },
+  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 

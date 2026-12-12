@@ -9,12 +9,14 @@ import CommitDetailsModal from './components/CommitDetailsModal.tsx';
 import Dashboard from './pages/Dashboard.tsx';
 import CommitReports from './pages/CommitReports.tsx';
 import RepositoryActivity from './pages/RepositoryActivity.tsx';
+import Analytics from './pages/Analytics.tsx';
 import Settings from './pages/Settings.tsx';
 
 const PAGES: Record<Page, { title: string; description: string }> = {
   overview: { title: 'Dashboard', description: 'Monitor your GitHub commit activity and AI-generated development reports.' },
   reports: { title: 'Commit Reports', description: 'Search and filter every AI-generated commit report.' },
   repositories: { title: 'Repository Activity', description: 'Commit and review activity per repository.' },
+  analytics: { title: 'Analytics', description: 'Site visits by device, browser and location.' },
   settings: { title: 'Settings', description: 'Data source and refresh configuration.' },
 };
 
@@ -113,6 +115,7 @@ export default function App() {
               {page === 'overview' && <Dashboard reports={reports} onView={setSelected} onViewAll={() => setPage('reports')} />}
               {page === 'reports' && <CommitReports reports={reports} onView={setSelected} />}
               {page === 'repositories' && <RepositoryActivity reports={reports} />}
+              {page === 'analytics' && <Analytics />}
               {page === 'settings' && <Settings />}
             </>
           )}
