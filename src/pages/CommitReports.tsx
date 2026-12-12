@@ -10,7 +10,7 @@ interface Props {
 }
 
 const inputClass =
-  'rounded-lg border border-line-strong bg-white px-3 py-2 text-sm text-ink transition-colors duration-200 ease-out hover:border-ink-muted';
+  'rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink transition-colors duration-200 ease-out hover:border-ink-muted';
 
 export default function CommitReports({ reports, onView }: Props) {
   const [query, setQuery] = useState('');

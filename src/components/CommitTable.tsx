@@ -10,7 +10,7 @@ interface Props {
 }
 
 const viewButton =
-  'whitespace-nowrap rounded-lg border border-line-strong bg-white px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 ease-out hover:bg-ivory-medium';
+  'whitespace-nowrap rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 ease-out hover:bg-ivory-medium';
 
 const COLUMNS = ['Date', 'Developer', 'Repository', 'Commit Message', 'AI-Generated Report', 'Review Status', 'Action'];
 
