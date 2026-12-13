@@ -10,6 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap"
     />
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a light flash.
+      var t = localStorage.getItem('theme');
+      if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+    </script>
     <title>GitCommit Reporter</title>
   </head>
   <body>
