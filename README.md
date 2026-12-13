@@ -92,7 +92,7 @@ For GitHub Pages under a sub-path (`https://user.github.io/repo/`), add `base: '
 | `npm run dev` | Start the dev server |
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
-| `npm test` | Run the spreadsheet parser tests (Node 22.18+ built-in test runner) |
+| `npm test` | Run the spreadsheet parser and chart data tests (Node 22.18+ built-in test runner) |
 
 ## Project structure
 

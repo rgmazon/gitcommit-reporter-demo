@@ -1,6 +1,7 @@
 import { ArrowRight, ClipboardCheck, FileText, GitCommitHorizontal, Users } from 'lucide-react';
 import type { CommitReport } from '../types/commit.ts';
 import StatCard from '../components/StatCard.tsx';
+import OverviewCharts from '../components/OverviewCharts.tsx';
 import CommitTable from '../components/CommitTable.tsx';
 
 interface Props {
@@ -22,6 +23,8 @@ export default function Dashboard({ reports, onView, onViewAll }: Props) {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => <StatCard key={s.label} {...s} />)}
       </div>
+
+      <OverviewCharts reports={reports} />
 
       <section className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
