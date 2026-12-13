@@ -5,6 +5,7 @@ import { REFRESH_INTERVAL_MS, fetchReports, getApiUrl, isApiConfigured } from '.
 import { mockData } from './data/mockData.ts';
 import Sidebar, { type Page } from './components/Sidebar.tsx';
 import Header from './components/Header.tsx';
+import Footer from './components/Footer.tsx';
 import CommitDetailsModal from './components/CommitDetailsModal.tsx';
 import Dashboard from './pages/Dashboard.tsx';
 import CommitReports from './pages/CommitReports.tsx';
@@ -117,6 +118,7 @@ export default function App() {
             </>
           )}
         </main>
+        <Footer />
       </div>
 
       {selected && <CommitDetailsModal report={selected} onClose={closeModal} />}
