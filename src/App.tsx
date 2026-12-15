@@ -11,6 +11,7 @@ import Dashboard from './pages/Dashboard.tsx';
 import CommitReports from './pages/CommitReports.tsx';
 import RepositoryActivity from './pages/RepositoryActivity.tsx';
 import Settings from './pages/Settings.tsx';
+import { NO_FILTERS, type Filters } from './lib/filterReports.ts';
 
 const PAGES: Record<Page, { title: string; description: string }> = {
   overview: { title: 'Dashboard', description: 'Monitor your GitHub commit activity and AI-generated development reports.' },
@@ -30,6 +31,7 @@ export default function App() {
   const [page, setPage] = useState<Page>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selected, setSelected] = useState<CommitReport | null>(null);
+  const [reportFilters, setReportFilters] = useState<Filters>(NO_FILTERS);
   const hasLiveData = useRef(false);
 
   const load = useCallback(async () => {
@@ -68,8 +70,14 @@ export default function App() {
   const reports = useMemo(() => [...records].sort(byNewest), [records]);
   const closeModal = useCallback(() => setSelected(null), []);
   const navigate = (p: Page) => {
+    setReportFilters(NO_FILTERS);
     setPage(p);
     setSidebarOpen(false);
+  };
+  const openReports = (filters: Partial<Filters> = {}) => {
+    setReportFilters({ ...NO_FILTERS, ...filters });
+    setPage('reports');
+    window.scrollTo(0, 0);
   };
 
   return (
@@ -111,9 +119,9 @@ export default function App() {
             </div>
           ) : (
             <>
-              {page === 'overview' && <Dashboard reports={reports} onView={setSelected} onViewAll={() => setPage('reports')} />}
-              {page === 'reports' && <CommitReports reports={reports} onView={setSelected} />}
-              {page === 'repositories' && <RepositoryActivity reports={reports} />}
+              {page === 'overview' && <Dashboard reports={reports} onView={setSelected} onOpenReports={openReports} />}
+              {page === 'reports' && <CommitReports reports={reports} initialFilters={reportFilters} onView={setSelected} />}
+              {page === 'repositories' && <RepositoryActivity reports={reports} onOpenReports={openReports} />}
               {page === 'settings' && <Settings />}
             </>
           )}

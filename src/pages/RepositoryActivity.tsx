@@ -1,13 +1,20 @@
 import type { CommitReport } from '../types/commit.ts';
 import { formatDate } from '../lib/format.ts';
+import { repositoryName } from '../lib/chartData.ts';
+import type { Filters } from '../lib/filterReports.ts';
 
 const NARROW_HIDDEN = new Set(['Contributors', 'Latest Commit']);
 
-export default function RepositoryActivity({ reports }: { reports: CommitReport[] }) {
+interface Props {
+  reports: CommitReport[];
+  onOpenReports: (filters: Partial<Filters>) => void;
+}
+
+export default function RepositoryActivity({ reports, onOpenReports }: Props) {
   // reports are newest first, so the first one seen per repository is its latest commit.
   const repos = new Map<string, { commits: number; devs: Set<string>; forReview: number; latest: string }>();
   for (const r of reports) {
-    const name = r.repository || 'Unknown';
+    const name = repositoryName(r);
     const repo = repos.get(name) ?? { commits: 0, devs: new Set(), forReview: 0, latest: r.timestamp };
     repo.commits++;
     if (r.developer) repo.devs.add(r.developer);
@@ -29,8 +36,11 @@ export default function RepositoryActivity({ reports }: { reports: CommitReport[
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map(([name, r]) => (
-              <tr key={name} className="transition-colors duration-200 ease-out hover:bg-ivory">
-                <td className="px-4 py-3.5 font-medium text-ink">{name}</td>
+              // The whole row is clickable; the button gives keyboard users the same action.
+              <tr key={name} onClick={() => onOpenReports({ repository: name })} className="cursor-pointer transition-colors duration-200 ease-out hover:bg-ivory">
+                <td className="px-4 py-3.5 font-medium text-ink">
+                  <button type="button" className="text-left underline decoration-line-strong underline-offset-4">{name}</button>
+                </td>
                 <td className="px-4 py-3.5 text-ink-secondary">{r.commits}</td>
                 <td className="hidden px-4 py-3.5 text-ink-secondary sm:table-cell">{r.devs.size}</td>
                 <td className="px-4 py-3.5 text-ink-secondary">{r.forReview}</td>

@@ -18,9 +18,9 @@ test('commitsPerDay fills empty days, spans months and ignores older or invalid 
 test('commitsByCategory sorts, names blanks and folds the tail into one "Other"', () => {
   const reports = ['Fix', 'Fix', 'Fix', 'Feature', 'Feature', 'Other', 'Docs', ''].map((c) => report('', c));
   assert.deepEqual(commitsByCategory(reports, 3), [
-    { label: 'Fix', count: 3 },
-    { label: 'Feature', count: 2 },
-    { label: 'Other', count: 3 },
+    { label: 'Fix', count: 3, categories: ['Fix'] },
+    { label: 'Feature', count: 2, categories: ['Feature'] },
+    { label: 'Other', count: 3, categories: ['Other', 'Docs', 'Uncategorized'] },
   ]);
   assert.equal(commitsByCategory([report('')])[0].label, 'Uncategorized');
 });
