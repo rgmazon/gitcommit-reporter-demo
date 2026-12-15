@@ -1,12 +1,14 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { CommitReport } from '../types/commit.ts';
 import { formatDate } from '../lib/format.ts';
 import StatusBadge from './StatusBadge.tsx';
+import { isManual, toSheetRow } from '../lib/manualEntries.ts';
 
 interface Props {
   report: CommitReport;
   onClose: () => void;
+  onDelete: () => void; // only offered for manual entries
 }
 
 function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
@@ -20,7 +22,44 @@ function Field({ label, children, wide }: { label: string; children: ReactNode; 
 
 const chip = 'rounded bg-ivory-dark px-1.5 py-0.5 font-mono text-xs';
 
-export default function CommitDetailsModal({ report: r, onClose }: Props) {
+const actionButton = 'rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 ease-out hover:bg-ivory-medium';
+
+function ManualActions({ report, onDelete }: { report: CommitReport; onDelete: () => void }) {
+  const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const row = toSheetRow(report);
+  return (
+    <div className="space-y-3 border-t border-line px-6 py-5">
+      <p className="text-sm text-ink-tertiary">
+        Added manually and saved in this browser only. To share it, paste the row into the first empty row of the spreadsheet.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          className={actionButton}
+          // The clipboard is missing on plain http, so fall back to showing the row.
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(row);
+              setCopy('copied');
+            } catch {
+              setCopy('failed');
+            }
+          }}
+        >
+          {copy === 'copied' ? 'Copied' : 'Copy row for spreadsheet'}
+        </button>
+        <button type="button" className={actionButton} onClick={() => confirm('Delete this manual report?') && onDelete()}>
+          Delete
+        </button>
+      </div>
+      {copy === 'failed' && (
+        <textarea readOnly value={row} onFocus={(e) => e.target.select()} aria-label="Spreadsheet row, copy it manually" rows={3} className="w-full rounded-lg border border-line-strong bg-surface p-2 font-mono text-xs text-ink" />
+      )}
+    </div>
+  );
+}
+
+export default function CommitDetailsModal({ report: r, onClose, onDelete }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -71,6 +110,7 @@ export default function CommitDetailsModal({ report: r, onClose }: Props) {
           <Field label="Review Suggestions" wide>{r.reviewSuggestions}</Field>
           {r.processingStatus && <Field label="Processing Status" wide>{r.processingStatus}</Field>}
         </dl>
+        {isManual(r) && <ManualActions report={r} onDelete={onDelete} />}
       </div>
     </div>
   );

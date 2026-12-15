@@ -9,6 +9,7 @@ interface Props {
   reports: CommitReport[]; // newest first
   initialFilters: Filters;
   onView: (report: CommitReport) => void;
+  onAdd: () => void;
 }
 
 const inputClass =
@@ -16,7 +17,7 @@ const inputClass =
 
 const options = (values: string[]) => [...new Set(values)].sort();
 
-export default function CommitReports({ reports, initialFilters, onView }: Props) {
+export default function CommitReports({ reports, initialFilters, onView, onAdd }: Props) {
   const [filters, setFilters] = useState(initialFilters);
   const { query, status, day, repository, categories } = filters;
   const set = (change: Partial<Filters>) => setFilters((f) => ({ ...f, ...change }));
@@ -65,9 +66,14 @@ export default function CommitReports({ reports, initialFilters, onView }: Props
           <option value="oldest">Oldest first</option>
         </select>
       </div>
-      <p className="px-5 py-3 text-xs text-ink-muted">
-        Showing {visible.length} of {reports.length} reports
-      </p>
+      <div className="flex items-center justify-between gap-3 px-5 py-3">
+        <p className="text-xs text-ink-muted">
+          Showing {visible.length} of {reports.length} reports
+        </p>
+        <button type="button" onClick={onAdd} className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 ease-out hover:bg-ivory-medium">
+          Add report manually
+        </button>
+      </div>
       <CommitTable reports={visible} onView={onView} emptyMessage={reports.length ? 'No reports match your filters.' : 'No commit reports yet.'} />
     </section>
   );

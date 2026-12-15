@@ -70,6 +70,7 @@ Use the toggle at the bottom of the sidebar. The choice is saved in the browser;
 ## Behaviour
 
 - On Overview, the **Reports For Review** card and the chart bars open Commit Reports already filtered. So does a row in Repository Activity.
+- **If Zapier is down**, use **Add report manually** on Commit Reports. The entry is saved in that browser only. Open it to copy a row you can paste into the sheet (columns in the order shown above). The dashboard hides the local copy once the sheet has the same commit hash.
 - Data refreshes automatically every 60 seconds. The **Refresh** button reloads it on demand.
 - **No endpoint set:** the dashboard shows sample data and an info banner.
 - **Endpoint fails before any data has loaded:** the dashboard shows the error and falls back to sample data.

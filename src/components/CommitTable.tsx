@@ -2,6 +2,7 @@ import { Inbox } from 'lucide-react';
 import type { CommitReport } from '../types/commit.ts';
 import { formatDate } from '../lib/format.ts';
 import StatusBadge from './StatusBadge.tsx';
+import { isManual } from '../lib/manualEntries.ts';
 
 interface Props {
   reports: CommitReport[];
@@ -11,6 +12,9 @@ interface Props {
 
 const viewButton =
   'whitespace-nowrap rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-200 ease-out hover:bg-ivory-medium';
+
+const manualChip = (r: CommitReport) =>
+  isManual(r) && <span className="ml-2 rounded bg-ivory-dark px-1.5 py-0.5 text-xs font-normal text-ink-tertiary">Manual</span>;
 
 const COLUMNS = ['Date', 'Developer', 'Repository', 'Commit Message', 'AI-Generated Report', 'Review Status', 'Action'];
 
@@ -33,7 +37,7 @@ export default function CommitTable({ reports, onView, emptyMessage = 'No commit
           <li key={r.id} className="space-y-2 px-5 py-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-medium text-ink">{r.developer || 'Unknown'}</p>
+                <p className="font-medium text-ink">{r.developer || 'Unknown'}{manualChip(r)}</p>
                 <p className="text-xs text-ink-muted">
                   {r.repository || '—'} · {formatDate(r.timestamp)}
                 </p>
@@ -75,7 +79,7 @@ export default function CommitTable({ reports, onView, emptyMessage = 'No commit
                   '—'
                 )}
               </td>
-              <td className="whitespace-nowrap px-3 py-3.5 font-medium text-ink">{r.developer || 'Unknown'}</td>
+              <td className="whitespace-nowrap px-3 py-3.5 font-medium text-ink">{r.developer || 'Unknown'}{manualChip(r)}</td>
               <td className="whitespace-nowrap px-3 py-3.5 text-ink-secondary">{r.repository || '—'}</td>
               <td className="min-w-44 px-3 py-3.5 text-ink-secondary">
                 <p className="line-clamp-2">{r.commitMessage || '—'}</p>
