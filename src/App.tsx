@@ -11,6 +11,8 @@ import Dashboard from './pages/Dashboard.tsx';
 import CommitReports from './pages/CommitReports.tsx';
 import RepositoryActivity from './pages/RepositoryActivity.tsx';
 import Settings from './pages/Settings.tsx';
+import { loadManual, mergeManual, removeManual } from './lib/manualEntries.ts';
+import ManualEntryModal from './components/ManualEntryModal.tsx';
 
 const PAGES: Record<Page, { title: string; description: string }> = {
   overview: { title: 'Dashboard', description: 'Monitor your GitHub commit activity and AI-generated development reports.' },
@@ -30,6 +32,8 @@ export default function App() {
   const [page, setPage] = useState<Page>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selected, setSelected] = useState<CommitReport | null>(null);
+  const [manual, setManual] = useState(loadManual);
+  const [adding, setAdding] = useState(false);
   const hasLiveData = useRef(false);
 
   const load = useCallback(async () => {
@@ -65,7 +69,7 @@ export default function App() {
     return () => clearInterval(id);
   }, [load]);
 
-  const reports = useMemo(() => [...records].sort(byNewest), [records]);
+  const reports = useMemo(() => mergeManual(records, manual).sort(byNewest), [records, manual]);
   const closeModal = useCallback(() => setSelected(null), []);
   const navigate = (p: Page) => {
     setPage(p);
@@ -112,7 +116,7 @@ export default function App() {
           ) : (
             <>
               {page === 'overview' && <Dashboard reports={reports} onView={setSelected} onViewAll={() => setPage('reports')} />}
-              {page === 'reports' && <CommitReports reports={reports} onView={setSelected} />}
+              {page === 'reports' && <CommitReports reports={reports} onView={setSelected} onAdd={() => setAdding(true)} />}
               {page === 'repositories' && <RepositoryActivity reports={reports} />}
               {page === 'settings' && <Settings />}
             </>
@@ -121,7 +125,28 @@ export default function App() {
         <Footer />
       </div>
 
-      {selected && <CommitDetailsModal report={selected} onClose={closeModal} />}
+      {selected && (
+        <CommitDetailsModal
+          report={selected}
+          onClose={closeModal}
+          onDelete={() => {
+            removeManual(selected.id);
+            setManual(loadManual());
+            closeModal();
+          }}
+        />
+      )}
+      {adding && (
+        <ManualEntryModal
+          reports={reports}
+          onClose={() => setAdding(false)}
+          onSaved={(report) => {
+            setManual(loadManual());
+            setAdding(false);
+            setSelected(report); // the details view offers "Copy row for spreadsheet"
+          }}
+        />
+      )}
     </div>
   );
 }
